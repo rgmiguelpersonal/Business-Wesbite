@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #fff9f3;
+  --color-cream-deep: #f8ecdf;
+  --color-espresso: #231f20;
+  --color-pink: #f6c8d4;
+  --color-pink-deep: #eda9ba;
+  --color-butter: #f5e6a8;
+  --color-butter-deep: #ecd873;
+  --color-blue: #bfdde8;
+  --color-blue-deep: #97c7d8;
+  --color-pistachio: #c9dba4;
+  --color-pistachio-deep: #aecb80;
+  --color-cherry: #c93c5b;
+  --color-cherry-deep: #a92c48;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-cream-deep: var(--color-cream-deep);
+  --color-espresso: var(--color-espresso);
+  --color-pink: var(--color-pink);
+  --color-pink-deep: var(--color-pink-deep);
+  --color-butter: var(--color-butter);
+  --color-butter-deep: var(--color-butter-deep);
+  --color-blue: var(--color-blue);
+  --color-blue-deep: var(--color-blue-deep);
+  --color-pistachio: var(--color-pistachio);
+  --color-pistachio-deep: var(--color-pistachio-deep);
+  --color-cherry: var(--color-cherry);
+  --color-cherry-deep: var(--color-cherry-deep);
+
+  --font-serif: var(--font-instrument-serif), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), "Inter", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-cherry);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cherry);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Subtle strategist's-notebook grid paper motif */
+.bg-grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 32, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-grid-paper-deep {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 32, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 32, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Ticker marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Underline-draw hover for editorial links */
+.underline-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 0.3s ease;
+}
+
+.underline-draw:hover,
+.underline-draw:focus-visible {
+  background-size: 100% 1.5px;
+}
